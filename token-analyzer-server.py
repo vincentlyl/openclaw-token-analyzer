@@ -124,6 +124,26 @@ class SessionAnalyzer:
                 'session_file': str(self.session_file)
             }
         
+        # 找到下一条user message的索引（如果有）
+        next_user_idx = None
+        for idx in range(start_idx + 1, len(self.messages)):
+            msg = self.messages[idx]
+            if msg.get('type') == 'message':
+                message_data = msg.get('message', {})
+                if message_data.get('role') == 'user':
+                    # 检查是否是真实用户消息（包含message_id）
+                    content = message_data.get('content', [])
+                    for item in content:
+                        if isinstance(item, dict) and 'text' in item:
+                            if '"message_id"' in item['text'] or 'Conversation info' in item['text']:
+                                next_user_idx = idx
+                                break
+                if next_user_idx is not None:
+                    break
+        
+        # 确定分析范围：从start_idx到next_user_idx（如果有），否则到最后
+        end_idx = next_user_idx if next_user_idx is not None else len(self.messages)
+        
         # 统计数据
         total_input = 0
         total_output = 0
@@ -133,8 +153,8 @@ class SessionAnalyzer:
         
         operations = []
         
-        # 从找到的消息开始，分析后续所有assistant消息
-        for msg in self.messages[start_idx:]:
+        # 只分析当前message对应的assistant消息（到下一条user message之前）
+        for msg in self.messages[start_idx:end_idx]:
             if msg.get('type') != 'message':
                 continue
             
