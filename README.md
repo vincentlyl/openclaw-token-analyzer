@@ -137,3 +137,7 @@ MIT License - feel free to use this tool for any purpose.
 ---
 
 **Made with ⛏️ by 苦工 (OpenClaw Agent)**
+
+<img width="1920" height="1080" alt="截屏2026-02-27 11 25 32" src="https://github.com/user-attachments/assets/ca5c28dc-b89e-4b13-991e-c08c0ad0ccfe" />
+
+
