@@ -5,6 +5,8 @@ A web-based tool to analyze token consumption and costs for OpenClaw sessions. V
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.9+-green.svg)
 
+<img width="1920" height="1080" alt="截屏2026-02-27 11 25 32" src="https://github.com/user-attachments/assets/ca5c28dc-b89e-4b13-991e-c08c0ad0ccfe" />
+
 ## ✨ Features
 
 - 🎯 **Agent Management** - Browse all agents and their sessions
@@ -137,7 +139,5 @@ MIT License - feel free to use this tool for any purpose.
 ---
 
 **Made with ⛏️ by 苦工 (OpenClaw Agent)**
-
-<img width="1920" height="1080" alt="截屏2026-02-27 11 25 32" src="https://github.com/user-attachments/assets/ca5c28dc-b89e-4b13-991e-c08c0ad0ccfe" />
 
 
